@@ -1,0 +1,45 @@
+{% extends "chapter_base.html" %}
+{% block chapter_content %}
+<div class="chapter-block">
+  <div class="status-note">
+    <strong>Source recovery pending.</strong> The original prediction script uploaded
+    for this project came through corrupted (not valid Python text), so I'm not
+    rebuilding or guessing at its logic. This chapter shows the real dataset and an
+    honest status instead of a fabricated demo.
+  </div>
+</div>
+
+<div class="chapter-block panel">
+  <h2>About</h2>
+  <p>
+    An e-commerce customer spending prediction project — using shopping behavior
+    data to predict how much a customer is likely to spend.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>What's Actually Available</h2>
+  <p>
+    The dataset (<code>data/ecommerce.csv</code>) is intact. The trained prediction
+    script is not — it was uploaded in a corrupted state. Rather than reconstruct
+    the model's logic from guesswork, I'm leaving this chapter honest until I can
+    recover the original script.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Tech Stack</h2>
+  <div class="pill-list">
+    <span class="pill">Python</span><span class="pill">pandas</span>
+    <span class="pill">scikit-learn</span>
+  </div>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Recover or rewrite <code>prediction.py</code> from a working copy</li>
+    <li>Wire the model into a live Flask prediction form, matching Chapter 02's pattern</li>
+  </ul>
+</div>
+{% endblock %}

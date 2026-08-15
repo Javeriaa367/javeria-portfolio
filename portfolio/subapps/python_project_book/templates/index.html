@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Python Project Book — 5 original Python projects{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">A Python portfolio, catalogued</span>
+      <h1>Python Project Book</h1>
+      <p class="lede">A collection of Python projects I built from scratch — from a
+        first random-number guessing game to an object-oriented aim trainer.
+        Each one below is real, playable, and backed by its actual source code.</p>
+
+      <div class="hero-badges">
+        <span class="badge">🐍 <strong>Python</strong></span>
+        <span class="badge"><strong>5</strong>&nbsp;projects</span>
+        <span class="badge">Flask web adaptations</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Browse the projects</a>
+        <a href="{{ url_for('about') }}" class="btn btn-outline">About me</a>
+      </div>
+    </div>
+
+    <div class="card-stack" aria-hidden="true">
+      {% for p in projects %}
+      <div class="mini-card">
+        <span class="card-code">PY-0{{ p.order }} · {{ p.difficulty|upper }}</span>
+        <h4>{{ p.name }}</h4>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <span class="eyebrow">Catalog</span>
+    <h2>Five projects, one journey</h2>
+    <p class="muted" style="max-width:60ch">From basic input validation to an
+      object-oriented game loop — here's the actual progression, in order.</p>
+
+    <div class="card-grid">
+      {% for p in projects %}
+      <article class="catalog-card">
+        <span class="card-code">PY-0{{ p.order }} · CALL NO. {{ p.slug|upper }}</span>
+        <span class="stamp {{ p.difficulty|lower|replace(' / ', '-')|replace(' ', '-') }}">{{ p.difficulty }}</span>
+        <h3>{{ p.name }}</h3>
+        <p class="card-tagline">{{ p.tagline }}</p>
+        <div class="card-tags">
+          {% for c in p.concepts[:3] %}<span>{{ c }}</span>{% endfor %}
+        </div>
+        <div class="card-actions">
+          <a href="{{ url_for('project_detail', slug=p.slug) }}" class="btn btn-primary">View Project</a>
+          {% if p.has_demo %}
+          <a href="{{ url_for('project_detail', slug=p.slug) }}#play" class="btn btn-outline">Run Demo</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <span class="eyebrow">Progression</span>
+    <h2>Skill progression across the book</h2>
+    <div class="progression">
+      <div class="tier">
+        <span class="eyebrow">Beginner</span>
+        <ul>
+          <li>Random Number Guessing Game</li>
+          <li>Computer Basics Quiz</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <span class="eyebrow">Intermediate</span>
+        <ul>
+          <li>Choose Your Own Adventure</li>
+          <li>4-Color Match (Mastermind)</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <span class="eyebrow">Advanced / Interactive</span>
+        <ul>
+          <li>Aim Trainer (OOP + pygame)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

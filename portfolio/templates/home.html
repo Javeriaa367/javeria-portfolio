@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Javeria Amjad Malik — Project Book{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">Interactive Project Book</span>
+    <img src="{{ url_for('static', filename='images/javeria-portrait-1.jpg') }}" alt="Javeria Amjad Malik"
+      style="width:112px; height:112px; object-fit:cover; border-radius:50%; margin:0 auto 22px; border:2px solid var(--gold); display:block;">
+    <h1>Javeria Amjad Malik</h1>
+    <div class="role">CS Student &amp; Developer</div>
+    <p class="lede">
+      I build things — sometimes they work on the first try, mostly they don't, and I keep
+      going until they do. This site is my project book: ten chapters, one for each thing
+      I've built, broken, and learned from.
+    </p>
+    <a href="#toc" class="btn btn-primary">Open the Project Book &rarr;</a>
+
+    <div class="book-title" id="toc">
+      <span class="eyebrow" style="margin-bottom:0;">My Project Book</span>
+      <h2 class="quote">&ldquo;Things I've built, broken, learned from, and turned into working software.&rdquo;</h2>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <span class="section-label">Table of Contents</span>
+  <p class="toc-intro">Ten chapters. Read in order, or jump straight to one.</p>
+  <div class="chapters-grid">
+    {% for c in chapters %}
+    <a class="chapter-card{% if c.featured %} featured{% endif %}" style="--accent: {{ c.accent }}" href="{{ url_for(c.route) }}">
+      <span class="chapter-num">{{ '%02d' % c.number }}</span>
+      <span class="titleblock">
+        <h3>{{ c.title }}</h3>
+        <span class="chapter-tagline">{{ c.tagline }}</span>
+      </span>
+      <span class="chapter-dots"></span>
+      <span class="chapter-meta">
+        {% if c.featured %}<span class="badge badge-featured">&#9733; Featured</span>{% endif %}
+        <span class="badge {{ c.badge_class }}">{{ c.state_label }}</span>
+      </span>
+      <span class="chapter-open">Open &rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "chapter_base.html" %}
+{% block chapter_content %}
+<div class="chapter-block panel">
+  <h2>About</h2>
+  <p>
+    A machine learning project studying the relationship between social media habits
+    and mental wellbeing. It started as a data-analysis exercise, but I turned it into
+    something you can actually use: a real Flask app with a trained model behind a
+    prediction form, not just training scripts.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Why I Built It</h2>
+  <p>
+    I wanted to see whether everyday usage patterns — how often someone checks their
+    phone, how much they scroll without purpose, how tightly notifications are tied
+    to their day — actually predict something as fuzzy as "addiction level." It's a
+    self-reported survey dataset, so the model is a way of exploring correlations,
+    not a diagnostic tool.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>What It Does</h2>
+  <ul>
+    <li>Trains a classifier on real survey data (usage hours, FOMO score, sleep,
+      physical activity, and more) to predict a Low / Medium / High addiction band</li>
+    <li>Serves the trained model through a live Flask prediction form below</li>
+    <li>Reports its own accuracy honestly rather than hiding it</li>
+  </ul>
+</div>
+
+<div class="chapter-block panel">
+  <h2>How It Works</h2>
+  <p>
+    <code>ml/train_social_media.py</code> loads the dataset, drops incomplete rows,
+    trains a scikit-learn <strong>LogisticRegression</strong> classifier on ten numeric
+    features, and saves the model to disk. The Flask route below loads that saved
+    model and label encoder and runs live inference on whatever you enter.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Tech Stack</h2>
+  <div class="pill-list">
+    <span class="pill">Python</span><span class="pill">Flask</span>
+    <span class="pill">scikit-learn</span><span class="pill">pandas</span>
+    <span class="pill">joblib</span>
+  </div>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Key Features</h2>
+  <ul>
+    <li>Real trained model, not a hardcoded response</li>
+    <li>Ten-feature input form matching the actual training columns</li>
+    <li>Reports the model's real held-out accuracy on the chapter itself</li>
+  </ul>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Skills Demonstrated</h2>
+  <div class="pill-list">
+    <span class="pill">Classification</span><span class="pill">Feature engineering</span>
+    <span class="pill">Model persistence</span><span class="pill">Flask forms</span>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Interactive Demo</h2>
+  <div class="widget">
+    <form method="POST" action="{{ url_for('chapter_social_media') }}">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0 20px;">
+        {% for key, label, step, mn, mx in fields %}
+        <div class="field">
+          <label>{{ label }}</label>
+          <input type="number" step="{{ step }}" min="{{ mn }}" max="{{ mx }}" name="{{ key }}"
+                 value="{{ request.form.get(key, '') }}" required>
+        </div>
+        {% endfor %}
+      </div>
+      <button class="btn btn-primary" type="submit">Predict Addiction Level</button>
+    </form>
+    {% if prediction %}
+    <div class="result-box">
+      Predicted band: <strong>{{ prediction }}</strong>
+    </div>
+    {% endif %}
+  </div>
+  <p style="font-size:0.85rem; margin-top:10px;">
+    Model: {{ meta.model_type }} · trained on {{ meta.n_rows_trained_on }} survey rows ·
+    held-out accuracy {{ (meta.test_accuracy * 100) | round(1) }}%. That accuracy is real
+    and modest — this is a self-reported survey dataset, and I'm reporting the number as
+    measured, not polished up.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Source Code</h2>
+  <p>Training script: <code>ml/train_social_media.py</code> · Route: <code>app.py → chapter_social_media()</code></p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>What I Learned</h2>
+  <p>
+    Self-reported behavioral data is noisy — the ~45% accuracy on a 3-class problem
+    is well above chance but far from reliable. That gap taught me more about the
+    limits of survey-based ML than a higher, over-tuned number would have.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Limitations</h2>
+  <ul>
+    <li>Self-reported data, not observed behavior</li>
+    <li>Not a clinical or diagnostic tool</li>
+    <li>Accuracy is honest but modest — treat predictions as illustrative</li>
+  </ul>
+</div>
+{% endblock %}

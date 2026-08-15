@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Project Book — Javeria Amjad Malik{% endblock %}
+{% block content %}
+<section class="hero" style="padding-bottom: 40px;">
+  <div class="container">
+    <span class="eyebrow">The Project Book</span>
+    <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem);">Table of Contents</h1>
+    <p class="lede" style="margin-bottom:0;">Jump directly to any chapter, or read them in order below.</p>
+  </div>
+</section>
+<section class="container">
+  <div class="chapters-grid" style="margin-top: 40px;">
+    {% for c in chapters %}
+    <a class="chapter-card{% if c.featured %} featured{% endif %}" style="--accent: {{ c.accent }}" href="{{ url_for(c.route) }}">
+      <span class="chapter-num">{{ '%02d' % c.number }}</span>
+      <span class="titleblock">
+        <h3>{{ c.title }}</h3>
+        <span class="chapter-tagline">{{ c.tagline }}</span>
+      </span>
+      <span class="chapter-dots"></span>
+      <span class="chapter-meta">
+        {% if c.featured %}<span class="badge badge-featured">&#9733; Featured</span>{% endif %}
+        <span class="badge {{ c.badge_class }}">{{ c.state_label }}</span>
+      </span>
+      <span class="chapter-open">Open &rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

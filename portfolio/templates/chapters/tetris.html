@@ -1,0 +1,127 @@
+{% extends "chapter_base.html" %}
+{% block chapter_content %}
+<div class="chapter-block">
+  <div class="status-note web-adapt">
+    <strong>Web Adaptation.</strong> The original is a native C++ game built with
+    Raylib — it compiles to a desktop executable, not something a browser can run
+    directly. Below is a real, playable Tetris built in JS/canvas to match it,
+    alongside the original C++ source for download.
+  </div>
+</div>
+<div class="chapter-block panel">
+  <h2>About</h2>
+  <p>A classic Tetris clone built in C++ using the Raylib game library.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Why I Built It</h2>
+  <p>A project for learning game-loop structure, collision detection, and grid-based
+    logic outside of a web framework.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>How It Works</h2>
+  <p>The original uses a grid class, block/tetromino classes, and a game loop that
+    handles gravity, rotation, line-clearing, and score tracking, with sound effects
+    for rotation and line clears.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Tech Stack</h2>
+  <div class="pill-list"><span class="pill">C++</span><span class="pill">Raylib</span></div>
+</div>
+<div class="chapter-block panel">
+  <h2>Key Features</h2>
+  <ul><li>All seven tetromino shapes</li><li>Line clearing and scoring</li><li>Rotation and collision detection</li></ul>
+</div>
+<div class="chapter-block panel">
+  <h2>Skills Demonstrated</h2>
+  <div class="pill-list"><span class="pill">Game loops</span><span class="pill">Collision detection</span><span class="pill">2D grids</span></div>
+</div>
+
+<div class="chapter-block">
+  <h2>Play (Web Adaptation)</h2>
+  <div id="tetris-wrap">
+    <canvas id="tetris-canvas" width="240" height="480"></canvas>
+    <div class="widget" style="min-width:200px;">
+      <p>Score: <strong id="tetrisScore">0</strong></p>
+      <p style="font-size:0.85rem;">Arrow keys to move/rotate, down to drop.</p>
+      <button class="btn btn-primary btn-sm" onclick="tetrisStart()">Start / Restart</button>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block panel"><h2>Source Code</h2><p>Original: <code>subapps/tetris/src/*.cpp</code> (Raylib project)</p></div>
+<div class="chapter-block panel"><h2>What I Learned</h2><p>Porting the grid/collision logic to JS made clear how much of a
+  game engine's job is bookkeeping — tracking exactly which cells are occupied, frame by frame.</p></div>
+<div class="chapter-block panel"><h2>Limitations</h2><ul><li>Web version omits sound effects and the original's custom font</li></ul></div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function(){
+const COLS=10, ROWS=20, SIZE=24;
+const canvas = document.getElementById('tetris-canvas');
+canvas.width = COLS*SIZE; canvas.height = ROWS*SIZE;
+const ctx = canvas.getContext('2d');
+const SHAPES = {
+  I: [[1,1,1,1]], O: [[1,1],[1,1]], T: [[0,1,0],[1,1,1]],
+  S: [[0,1,1],[1,1,0]], Z: [[1,1,0],[0,1,1]], J: [[1,0,0],[1,1,1]], L: [[0,0,1],[1,1,1]]
+};
+const COLORS = {I:'#4fb3a9', O:'#e8a33d', T:'#9b8cf2', S:'#6fcf97', Z:'#e2685f', J:'#5b8def', L:'#e0913f'};
+let grid, piece, pos, score, dropTimer, running=false;
+
+function rotate(m){ return m[0].map((_,i)=>m.map(r=>r[i]).reverse()); }
+function newPiece(){
+  const keys = Object.keys(SHAPES);
+  const k = keys[Math.floor(Math.random()*keys.length)];
+  return { shape: SHAPES[k].map(r=>r.slice()), color: COLORS[k] };
+}
+function collide(shape, px, py){
+  for (let y=0;y<shape.length;y++) for (let x=0;x<shape[y].length;x++){
+    if (!shape[y][x]) continue;
+    const gx=px+x, gy=py+y;
+    if (gx<0||gx>=COLS||gy>=ROWS) return true;
+    if (gy>=0 && grid[gy][gx]) return true;
+  }
+  return false;
+}
+function merge(){
+  piece.shape.forEach((row,y)=>row.forEach((v,x)=>{
+    if (v && pos.y+y>=0) grid[pos.y+y][pos.x+x]=piece.color;
+  }));
+}
+function clearLines(){
+  let cleared=0;
+  grid = grid.filter(row=>{ if(row.every(c=>c)){cleared++; return false;} return true; });
+  while (grid.length<ROWS) grid.unshift(Array(COLS).fill(0));
+  if (cleared){ score += cleared*100; document.getElementById('tetrisScore').textContent=score; }
+}
+function draw(){
+  ctx.fillStyle='#0c0c1c'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  grid.forEach((row,y)=>row.forEach((c,x)=>{ if(c){ ctx.fillStyle=c; ctx.fillRect(x*SIZE,y*SIZE,SIZE-1,SIZE-1);} }));
+  if (piece) piece.shape.forEach((row,y)=>row.forEach((v,x)=>{
+    if (v){ ctx.fillStyle=piece.color; ctx.fillRect((pos.x+x)*SIZE,(pos.y+y)*SIZE,SIZE-1,SIZE-1); }
+  }));
+}
+function drop(){
+  if (!collide(piece.shape,pos.x,pos.y+1)) pos.y++;
+  else { merge(); clearLines(); piece=newPiece(); pos={x:3,y:-1};
+    if (collide(piece.shape,pos.x,pos.y)) { running=false; clearInterval(dropTimer); }
+  }
+  draw();
+}
+window.tetrisStart = function(){
+  grid = Array.from({length:ROWS}, ()=>Array(COLS).fill(0));
+  score=0; document.getElementById('tetrisScore').textContent=0;
+  piece=newPiece(); pos={x:3,y:-1}; running=true; draw();
+  clearInterval(dropTimer); dropTimer=setInterval(drop, 500);
+};
+document.addEventListener('keydown', function(e){
+  if (!running || !piece) return;
+  if (e.key==='ArrowLeft' && !collide(piece.shape,pos.x-1,pos.y)) pos.x--;
+  else if (e.key==='ArrowRight' && !collide(piece.shape,pos.x+1,pos.y)) pos.x++;
+  else if (e.key==='ArrowDown') drop();
+  else if (e.key==='ArrowUp'){ const r=rotate(piece.shape); if(!collide(r,pos.x,pos.y)) piece.shape=r; }
+  draw();
+});
+draw();
+})();
+</script>
+{% endblock %}

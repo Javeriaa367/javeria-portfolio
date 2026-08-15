@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}About — Python Project Book{% endblock %}
+
+{% block content %}
+<section class="section-tight">
+  <div class="container" style="max-width:760px">
+    <span class="eyebrow">About</span>
+    <h1>About this project</h1>
+    <p class="lede">I'm a developer/student who started building small Python
+      projects to strengthen my programming fundamentals — things like input
+      validation, control flow, functions, and eventually object-oriented
+      programming with pygame.</p>
+
+    <div class="panel">
+      <h3 class="mt-0">Why "Python Project Book"</h3>
+      <p>Each project here was written separately while learning a new
+        concept. Putting them behind one Flask application gave me a reason
+        to go back, read my own old code carefully, fix real bugs I found
+        along the way, and present the projects somewhere other than a
+        folder on my computer.</p>
+    </div>
+
+    <div class="panel">
+      <h3 class="mt-0">How this site is built</h3>
+      <p>The site itself is a Flask application. Each project keeps its
+        original Python logic in its own folder under <code>projects/</code>;
+        the web pages call into that logic through small Flask routes
+        instead of reimplementing the games from scratch. Where a project
+        could reasonably run in a browser (the number guesser, the quiz, the
+        adventure game, and the color-matching game), it's fully playable
+        above. The aim trainer's original version uses pygame, which opens a
+        native desktop window and can't run inside a web page, so that
+        project page explains the honest browser adaptation instead of
+        pretending pygame is running live.</p>
+    </div>
+
+    <div class="panel">
+      <h3 class="mt-0">What's next</h3>
+      <p>I'm continuing to build small Python projects and revisit older
+        ones to clean them up, the same way the projects in this book were
+        cleaned up before publishing.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

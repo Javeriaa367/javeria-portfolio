@@ -1,0 +1,90 @@
+{% extends "chapter_base.html" %}
+{% block chapter_content %}
+<div class="chapter-block panel">
+  <h2>About</h2>
+  <p>A working clock and countdown alarm — the original used server-side timers;
+    this chapter runs the timing in the browser so the alarm actually reaches you.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Why I Built It</h2>
+  <p>A small project for working with timers, background threads, and audio playback.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>How It Works</h2>
+  <p>The original Flask app ran countdown/clock timers in a background thread and
+    printed to the server console. That doesn't reach a browser, so this chapter
+    reimplements the same countdown and clock-alarm logic in JavaScript, using the
+    project's real <code>alarm.mp3</code> asset for the sound.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Tech Stack</h2>
+  <div class="pill-list"><span class="pill">Flask</span><span class="pill">JavaScript</span></div>
+</div>
+<div class="chapter-block panel">
+  <h2>Key Features</h2>
+  <ul><li>Countdown timer alarm</li><li>Set-a-clock-time alarm</li></ul>
+</div>
+<div class="chapter-block panel">
+  <h2>Skills Demonstrated</h2>
+  <div class="pill-list"><span class="pill">Timers</span><span class="pill">Audio playback</span></div>
+</div>
+
+<div class="chapter-block">
+  <h2>Interactive Demo</h2>
+  <div class="widget">
+    <div class="clock-display" id="clockDisplay">--:--:--</div>
+    <div style="display:flex; gap:24px; flex-wrap:wrap; justify-content:center;">
+      <div>
+        <div class="field"><label>Countdown (seconds)</label><input type="number" id="countdownInput" value="10"></div>
+        <button class="btn btn-primary btn-sm" onclick="startCountdown()">Start Countdown Alarm</button>
+      </div>
+      <div>
+        <div class="field"><label>Alarm at (HH:MM)</label><input type="time" id="clockAlarmInput"></div>
+        <button class="btn btn-primary btn-sm" onclick="startClockAlarm()">Set Clock Alarm</button>
+      </div>
+    </div>
+    <div class="result-box" id="alarmStatus">No alarm set.</div>
+    <audio id="alarmAudio" src="{{ url_for('static', filename='downloads/alarm.mp3') }}"></audio>
+  </div>
+</div>
+
+<div class="chapter-block panel"><h2>Source Code</h2><p><code>subapps/alarm/app.py</code> (original) · client-side JS (this chapter)</p></div>
+<div class="chapter-block panel"><h2>What I Learned</h2><p>Server-side timers don't reach a browser — timing that a user needs
+  to hear or see has to live client-side.</p></div>
+<div class="chapter-block panel"><h2>Limitations</h2><ul><li>Alarm only fires while this tab stays open</li></ul></div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function tickClock(){
+  document.getElementById('clockDisplay').textContent = new Date().toLocaleTimeString();
+}
+setInterval(tickClock, 1000); tickClock();
+
+let countdownTimer = null, clockAlarmTimer = null;
+function ring(msg){
+  document.getElementById('alarmStatus').textContent = msg;
+  document.getElementById('alarmAudio').play().catch(()=>{});
+}
+function startCountdown(){
+  clearInterval(countdownTimer);
+  let secs = parseInt(document.getElementById('countdownInput').value, 10) || 0;
+  document.getElementById('alarmStatus').textContent = 'Countdown running: ' + secs + 's';
+  countdownTimer = setInterval(function(){
+    secs -= 1;
+    if (secs <= 0){ clearInterval(countdownTimer); ring('Countdown alarm done!'); }
+    else { document.getElementById('alarmStatus').textContent = 'Countdown running: ' + secs + 's'; }
+  }, 1000);
+}
+function startClockAlarm(){
+  clearInterval(clockAlarmTimer);
+  const target = document.getElementById('clockAlarmInput').value;
+  document.getElementById('alarmStatus').textContent = 'Alarm set for ' + target + '. Waiting...';
+  clockAlarmTimer = setInterval(function(){
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    if ((hh + ':' + mm) === target){ clearInterval(clockAlarmTimer); ring('Clock alarm done!'); }
+  }, 1000);
+}
+</script>
+{% endblock %}

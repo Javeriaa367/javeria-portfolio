@@ -1,0 +1,58 @@
+{% extends "chapter_base.html" %}
+{% block chapter_content %}
+<div class="chapter-block panel">
+  <h2>About</h2>
+  <p>A Flask app that converts between currencies using live exchange-rate data.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Why I Built It</h2>
+  <p>A small, focused project for working with a real third-party REST API — handling
+    network errors, invalid currency codes, and JSON parsing cleanly.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>How It Works</h2>
+  <p>The Flask route calls the ExchangeRate-API, pulls the conversion rate table, and
+    computes the converted amount server-side.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Tech Stack</h2>
+  <div class="pill-list"><span class="pill">Flask</span><span class="pill">requests</span>
+    <span class="pill">REST API</span></div>
+</div>
+<div class="chapter-block panel">
+  <h2>Key Features</h2>
+  <ul><li>Live conversion between any two supported currencies</li>
+    <li>Graceful error handling for invalid codes or a failed API call</li></ul>
+</div>
+<div class="chapter-block panel">
+  <h2>Skills Demonstrated</h2>
+  <div class="pill-list"><span class="pill">API integration</span><span class="pill">Error handling</span></div>
+</div>
+
+<div class="chapter-block">
+  <h2>Interactive Demo</h2>
+  <div class="widget">
+    <form method="POST" action="{{ url_for('chapter_currency') }}">
+      <div class="field"><label>Amount</label><input type="number" step="0.01" name="amount"
+        value="{{ request.form.get('amount', '100') }}" required></div>
+      <div class="field"><label>From</label><input name="from_cur" maxlength="3"
+        value="{{ request.form.get('from_cur', 'USD') }}" style="text-transform:uppercase;" required></div>
+      <div class="field"><label>To</label><input name="to_cur" maxlength="3"
+        value="{{ request.form.get('to_cur', 'EUR') }}" style="text-transform:uppercase;" required></div>
+      <button class="btn btn-primary" type="submit">Convert</button>
+    </form>
+    {% if result %}
+    <div class="result-box">{{ result }}</div>
+    {% endif %}
+  </div>
+  <p style="font-size:0.85rem; margin-top:10px;">
+    Needs a live <code>EXCHANGE_RATE_API_KEY</code> environment variable to reach the
+    real API when deployed — the key is never hardcoded in this codebase.
+  </p>
+</div>
+
+<div class="chapter-block panel"><h2>Source Code</h2><p><code>subapps/currency/currency.py (adapted)</code></p></div>
+<div class="chapter-block panel"><h2>What I Learned</h2><p>Third-party APIs fail in ways your own code never does — timeouts,
+  rate limits, unexpected JSON shapes. Handling those cleanly matters more than the conversion math itself.</p></div>
+<div class="chapter-block panel"><h2>Limitations</h2><ul><li>Depends on a third-party API's uptime and rate limits</li></ul></div>
+{% endblock %}

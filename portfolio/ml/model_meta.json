@@ -1,0 +1,24 @@
+{
+  "features": [
+    "Daily_Usage_Hours",
+    "Platforms_Used_Count",
+    "Posts_Per_Week",
+    "Notifications_Per_Day",
+    "FOMO_Score",
+    "Social_Comparison_Score",
+    "Validation_Seeking_Score",
+    "Scroll_Without_Purpose",
+    "Sleep_Hours",
+    "Physical_Activity_Hrs_Week"
+  ],
+  "target": "Addiction_Level",
+  "classes": [
+    "High",
+    "Low",
+    "Moderate",
+    "Severe"
+  ],
+  "test_accuracy": 0.446,
+  "n_rows_trained_on": 1200,
+  "model_type": "LogisticRegression (scikit-learn)"
+}

@@ -1,0 +1,32 @@
+{% extends "project_base.html" %}
+
+{% block play_area %}
+<div class="play-area aim-wrap">
+  <h3>Aim Trainer (browser adaptation)</h3>
+  <p class="muted small">30-second round · click the targets before they shrink away</p>
+  <canvas id="aimCanvas" width="700" height="440"></canvas>
+  <div class="aim-stats">
+    <div><span>Score</span><strong id="aim-score">0</strong></div>
+    <div><span>Misses</span><strong id="aim-misses">0</strong></div>
+    <div><span>Accuracy</span><strong id="aim-accuracy">—</strong></div>
+    <div><span>Time left</span><strong id="aim-time">30.0s</strong></div>
+  </div>
+  <button id="aim-start-btn" class="btn btn-primary">Start round</button>
+</div>
+{% endblock %}
+
+{% block run_locally %}
+<div class="panel" style="margin-top:22px">
+  <h3 class="mt-0">Run the original pygame version locally</h3>
+  <p class="muted small">This is the real original implementation — a native
+    desktop window, not the browser demo above.</p>
+  <pre class="code-block"><code>git clone &lt;this-repo&gt;
+cd python-project-book/projects/aim_trainer
+pip install pygame
+python aim.py</code></pre>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/aim_trainer.js') }}"></script>
+{% endblock %}

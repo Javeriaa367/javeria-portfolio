@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}About — Javeria Amjad Malik{% endblock %}
+{% block content %}
+<section class="chapter-hero">
+  <div class="container">
+    <h1>About</h1>
+    <p class="tagline">CS student, AI-focused developer.</p>
+  </div>
+</section>
+<section class="chapter-body">
+  <div class="container">
+    <div class="panel chapter-block" style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;">
+      <img src="{{ url_for('static', filename='images/javeria-portrait-2.jpeg') }}" alt="Javeria Amjad Malik"
+        style="width:160px; height:160px; object-fit:cover; border-radius:14px; flex-shrink:0;">
+      <div>
+        <h2>Hi, I'm Javeria</h2>
+        <p>
+          I'm a Computer Science student and an AI-focused developer who enjoys turning
+          real-world problems into practical, user-friendly software.
+        </p>
+        <p>
+          I build AI-powered web applications and data-driven projects, with hands-on
+          experience in Python, Flask, SQL, JavaScript, machine learning, APIs, databases,
+          and cloud deployment.
+        </p>
+        <p>
+          One of my major projects is <strong>Kivora</strong> — an adaptive digital
+          wellbeing application that I designed and developed as a full-stack AI-powered
+          product. Building it pushed me far beyond simply writing Flask routes: I worked
+          with authentication, sessions, databases, AI integration, user dashboards, admin
+          systems, analytics, adaptive plans, Git/GitHub, production deployment, Gunicorn,
+          debugging, and production configuration.
+        </p>
+        <p>
+          I also build machine-learning applications involving data preprocessing,
+          exploratory data analysis, regression, classification, model integration, and
+          deployment.
+        </p>
+        <p>
+          What I enjoy most is taking an idea, figuring out the technical pieces behind
+          it, and turning it into something people can actually interact with. I'm
+          particularly interested in AI/ML, intelligent applications, backend development,
+          and building useful products.
+        </p>
+        <p>
+          I learn by building — experimenting with new technologies, solving problems,
+          breaking things, debugging them, and improving them.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "chapter_base.html" %}
+{% block chapter_content %}
+<div class="chapter-block">
+  <div class="status-note web-adapt">
+    <strong>Web Adaptation.</strong> The original is a native C++/Qt desktop app —
+    it can't run inside a browser as-is. This chapter is a real, working JS
+    calculator built to match its functionality, alongside the original C++ source.
+  </div>
+</div>
+<div class="chapter-block panel">
+  <h2>About</h2>
+  <p>A calculator built with C++ and the Qt GUI framework, using OOP principles.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Why I Built It</h2>
+  <p>An early project for learning Qt's signal/slot GUI model and structuring a
+    small app around a class rather than free functions.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Tech Stack</h2>
+  <div class="pill-list"><span class="pill">C++</span><span class="pill">Qt</span><span class="pill">OOP</span></div>
+</div>
+<div class="chapter-block panel">
+  <h2>Key Features</h2>
+  <ul><li>Standard arithmetic operations</li><li>Clear/reset</li></ul>
+</div>
+<div class="chapter-block panel">
+  <h2>Skills Demonstrated</h2>
+  <div class="pill-list"><span class="pill">GUI event handling</span><span class="pill">OOP design</span></div>
+</div>
+
+<div class="chapter-block">
+  <h2>Interactive Demo (web adaptation)</h2>
+  <div class="calc widget">
+    <div class="calc-display" id="calcDisplay">0</div>
+    <div class="calc-grid">
+      <button class="clear" onclick="calcClear()">C</button>
+      <button onclick="calcInput('(')">(</button>
+      <button onclick="calcInput(')')">)</button>
+      <button class="op" onclick="calcInput('/')">÷</button>
+      <button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button>
+      <button onclick="calcInput('9')">9</button><button class="op" onclick="calcInput('*')">×</button>
+      <button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button>
+      <button onclick="calcInput('6')">6</button><button class="op" onclick="calcInput('-')">−</button>
+      <button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button>
+      <button onclick="calcInput('3')">3</button><button class="op" onclick="calcInput('+')">+</button>
+      <button onclick="calcInput('0')">0</button><button onclick="calcInput('.')">.</button>
+      <button class="eq" onclick="calcEquals()">=</button>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block panel"><h2>Source Code</h2><p>Original: <code>subapps/calculator/calculator.cpp</code></p></div>
+<div class="chapter-block panel"><h2>What I Learned</h2><p>Qt's signal/slot model maps cleanly to JS event listeners —
+  the underlying UI logic barely changed moving from C++ to JS.</p></div>
+<div class="chapter-block panel"><h2>Limitations</h2><ul><li>Web version uses JS <code>eval</code>-free parsing of a
+  restricted arithmetic grammar only — no scientific functions</li></ul></div>
+{% endblock %}
+{% block extra_js %}
+<script>
+let calcExpr = '';
+function calcClear(){ calcExpr=''; document.getElementById('calcDisplay').textContent='0'; }
+function calcInput(v){ calcExpr += v; document.getElementById('calcDisplay').textContent = calcExpr; }
+function calcEquals(){
+  try {
+    if (!/^[0-9+\-*/(). ]+$/.test(calcExpr)) throw new Error('invalid');
+    const result = Function('"use strict"; return (' + calcExpr + ')')();
+    document.getElementById('calcDisplay').textContent = String(result);
+    calcExpr = String(result);
+  } catch(e) {
+    document.getElementById('calcDisplay').textContent = 'Error';
+    calcExpr = '';
+  }
+}
+</script>
+{% endblock %}

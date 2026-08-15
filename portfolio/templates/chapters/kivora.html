@@ -1,0 +1,231 @@
+{% extends "chapter_base.html" %}
+{% block chapter_content %}
+<div class="chapter-block">
+  <div class="status-note web-adapt">
+    <strong>Explore Original Project.</strong> Kivora is a large, multi-service Flask
+    application — authentication, billing, an AI companion, and its own database.
+    It needs its own production secrets (Stripe, Gemini, OAuth, an encryption key)
+    to run safely, so it isn't embedded live here. What follows is a real, screenshot-by-
+    screenshot walkthrough of the actual product instead.
+  </div>
+</div>
+
+<div class="chapter-block panel">
+  <h2>About</h2>
+  <p>
+    A full-stack AI-powered digital wellbeing application designed to help users
+    understand their digital habits and receive personalized recovery guidance.
+    I built Kivora as a complete web application rather than a simple prototype,
+    combining a Flask backend, a responsive Jinja-templated frontend, authentication
+    and session management, a relational database, user dashboards, journaling,
+    sentiment/emotional analysis, AI companion functionality, adaptive recovery
+    plans and tasks, progress tracking, an admin dashboard, analytics, premium/
+    payment-related functionality, an interactive demo mode, and production
+    deployment.
+  </p>
+  <p>
+    The project is really an exercise in connecting <strong>frontend → backend →
+    database → AI → personalization → analytics</strong> into one working
+    application, not just a set of pages.
+  </p>
+</div>
+
+<div class="chapter-block">
+  <h2>Landing &amp; Onboarding</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/01-landing.png') }}" alt="Kivora landing page">
+      <figcaption>Landing page — the pitch, a sample snapshot, and the free-plan terms.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/02-features.png') }}" alt="Kivora feature grid">
+      <figcaption>The six core features, each stated as a promise: explainable, not a black box.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/03-signup.png') }}" alt="Kivora signup form">
+      <figcaption>Signup — includes an optional location field, used only to route the right crisis helpline.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/04-login.png') }}" alt="Kivora login form">
+      <figcaption>Login.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Dashboard</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/05-dashboard.png') }}" alt="Kivora dashboard">
+      <figcaption>The wellbeing command center — addiction risk, wellbeing score, today's recovery step, and a PDF report link.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/06-dashboard-badges.png') }}" alt="Kivora dashboard trends and badges">
+      <figcaption>Journal activity heatmap, earned badges, wellbeing/mood trend charts, and quick actions.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Check-In &amp; Prediction</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/07-checkin-form.png') }}" alt="Kivora check-in form">
+      <figcaption>The check-in form: usage &amp; habits, psychological indicators (FOMO, social comparison, validation seeking), behavioral flags, and lifestyle balance.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/08-analysis-results.png') }}" alt="Kivora analysis results">
+      <figcaption>The model's output: addiction risk and wellbeing score, each with a confidence %, recommendations, and a plain-English explanation of why.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Journal</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/09-journal.png') }}" alt="Kivora journal">
+      <figcaption>Free-text journaling with mood detection, recurring-theme spotting, and a common-words cloud.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Risk Insights</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/10-risk-insights.png') }}" alt="Kivora risk insights">
+      <figcaption>A transparent, rule-based read on depression/burnout/anxiety/addiction/loneliness risk — every level ships with the exact reasons behind it, plus a 90-day trend chart.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Recovery Plan</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/11-recovery-plan.png') }}" alt="Kivora recovery plan">
+      <figcaption>An adaptive recovery plan — focus, workload, stage, and progress, with a stated reason for why this plan was chosen.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/12-recovery-analytics.png') }}" alt="Kivora recovery analytics">
+      <figcaption>Five plan templates to switch between, plus recovery analytics and a log of how the plan has adapted over time.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Companion</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/13-companion.png') }}" alt="Kivora AI companion">
+      <figcaption>A Gemini-backed chat companion that can explain your results or walk you through a breathing exercise — with an explicit "I'm not a therapist" boundary and a crisis-line note pinned to the input bar.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Account, Privacy &amp; Data Rights</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/14-account-settings.png') }}" alt="Kivora account settings">
+      <figcaption>Account settings, including a region field used solely to surface the correct crisis helpline.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/15-privacy-data.png') }}" alt="Kivora data export and account deletion">
+      <figcaption>Full data export, a linked privacy policy, and a type-to-confirm permanent account deletion.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block">
+  <h2>Admin Panel</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/16-admin-dashboard.png') }}" alt="Kivora admin dashboard">
+      <figcaption>Admin dashboard — total users, journal/prediction volume, 30-day app analytics, emotion distribution, and a risk-level snapshot across all users.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/17-admin-database.png') }}" alt="Kivora admin database view">
+      <figcaption>A live row-count view of every table in the database, plus coupon creation for the billing system.</figcaption></figure>
+  </div>
+  <p style="font-size:0.8rem; margin-top:10px;">
+    The admin panel also has an audit log and a per-user high-risk table — left out of
+    this gallery since a real testing account's email showed up in those views and I'd
+    rather not publish someone else's email address on a public portfolio.
+  </p>
+</div>
+
+<div class="chapter-block">
+  <h2>Billing &amp; Community</h2>
+  <div class="chapter-screens">
+    <figure><img src="{{ url_for('static', filename='images/kivora/18-plans.png') }}" alt="Kivora pricing plans">
+      <figcaption>Free vs. Premium plans, coupon support, and an honest "payments not configured" label on the upgrade button rather than a fake working checkout.</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='images/kivora/19-feedback-referrals.png') }}" alt="Kivora feedback and referrals page">
+      <figcaption>In-app feedback with star ratings, a referral link system, and testimonial collection.</figcaption></figure>
+  </div>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Interface &amp; Interaction Design</h2>
+  <p>
+    The screenshots above are really one interface that changes shape depending on
+    who's using it and what state their data is in — a new user sees onboarding and
+    empty states; a returning user sees their dashboard, trends, and next recovery
+    step; an admin sees a completely different, role-gated set of screens. Every
+    screen is rendered from Jinja templates driven by real database state, not
+    static HTML: submit the check-in form → Flask validates and processes it → the
+    model runs → the database is updated → the dashboard, risk insights, and
+    recovery plan all re-render with the new numbers.
+  </p>
+  <p style="font-size:0.85rem;">
+    I also built a separate interactive demo mode for hackathon judges — seeded,
+    self-contained data so the product could be explored end-to-end without a real
+    account, kept isolated from real user/admin analytics.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Tech Stack</h2>
+  <div class="pill-list">
+    <span class="pill">Flask 3.1</span><span class="pill">SQLite</span>
+    <span class="pill">scikit-learn</span><span class="pill">pandas</span>
+    <span class="pill">cryptography (field-level encryption at rest)</span>
+    <span class="pill">Google Gemini API</span><span class="pill">Stripe</span>
+    <span class="pill">Google OAuth (Authlib)</span><span class="pill">Jinja2</span>
+    <span class="pill">Gunicorn</span><span class="pill">Render (deployment)</span>
+    <span class="pill">Git &amp; GitHub</span>
+  </div>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Skills Demonstrated</h2>
+  <p style="font-size:0.9rem; margin-bottom:14px;">
+    Kivora is the project that took me furthest past "I built a Flask app" — it's the
+    one place in this book that touches nearly every layer of a real product at once.
+  </p>
+  <div class="pill-list">
+    <span class="pill">Flask architecture &amp; routing</span>
+    <span class="pill">Jinja2 templating &amp; inheritance</span>
+    <span class="pill">Data-driven, state-based UI rendering</span>
+    <span class="pill">Dashboard &amp; information hierarchy design</span>
+    <span class="pill">Responsive layouts</span>
+    <span class="pill">Authentication &amp; sessions</span>
+    <span class="pill">Role-based access &amp; interfaces (user/admin)</span>
+    <span class="pill">Relational database design (SQLite)</span>
+    <span class="pill">CRUD &amp; database helper functions</span>
+    <span class="pill">Field-level encryption at rest</span>
+    <span class="pill">AI API integration (Gemini)</span>
+    <span class="pill">Prompt design &amp; grounded AI responses</span>
+    <span class="pill">Explainable ML (confidence + reasons, not a black box)</span>
+    <span class="pill">Sentiment/mood detection from free text</span>
+    <span class="pill">Stripe billing integration</span>
+    <span class="pill">Google OAuth</span>
+    <span class="pill">Admin dashboard &amp; analytics</span>
+    <span class="pill">Data export &amp; account deletion (privacy-by-design)</span>
+    <span class="pill">Region-aware crisis-resource routing</span>
+    <span class="pill">Cloud deployment (Render, Gunicorn, WSGI)</span>
+    <span class="pill">Environment-variable secrets management</span>
+    <span class="pill">Coupon/referral systems</span>
+    <span class="pill">Reviewing &amp; correcting AI-generated code</span>
+  </div>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Why I Built It</h2>
+  <p>
+    I wanted to build something closer to a real product than a class project —
+    the full shape of a modern web app: users, sessions, payments, a database, and
+    a machine-learning layer underneath it, all working together, wrapped around a
+    problem I actually care about — how phone habits quietly shape mood.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>What I Learned</h2>
+  <p>
+    The biggest lesson wasn't technical — it was learning to review AI-generated code
+    instead of trusting it. Kivora was built with heavy AI assistance, and more than
+    once an AI "simplification" quietly broke working functionality. Catching that,
+    and learning to give precise instructions that protect existing architecture, was
+    as valuable as anything else this project taught me.
+  </p>
+</div>
+
+<div class="chapter-block panel">
+  <h2>Limitations</h2>
+  <ul>
+    <li>Not embedded live in this portfolio — too many production secrets involved</li>
+    <li>Billing and OAuth are implemented but marked untested-live in the codebase</li>
+    <li>Risk Insights is explicitly rule-based, not a trained clinical model — and says so in the UI</li>
+    <li>No medical or clinical claims anywhere — a self-reflection and habit-recovery tool, not treatment</li>
+  </ul>
+</div>
+{% endblock %}

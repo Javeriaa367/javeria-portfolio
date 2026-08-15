@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} — Python Project Book{% endblock %}
+
+{% block content %}
+<section class="section-tight">
+  <div class="container" style="max-width:920px">
+    <a href="{{ url_for('index') }}" class="muted small">&larr; Back to all projects</a>
+    <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <span class="eyebrow">PY-0{{ project.order }} · {{ project.difficulty }}</span>
+    </div>
+    <h1 style="margin-top:6px">{{ project.name }}</h1>
+    <p class="lede">{{ project.description }}</p>
+
+    <div class="tag-row" style="margin-bottom:8px">
+      {% for c in project.concepts %}<span>{{ c }}</span>{% endfor %}
+    </div>
+    <p class="muted small">Libraries: {{ project.libraries|join(', ') }}</p>
+
+    <div class="two-col" style="margin-top:28px">
+      <div class="panel">
+        <h3 class="mt-0">Why I built it</h3>
+        <p>{{ project.why }}</p>
+      </div>
+      <div class="panel">
+        <h3 class="mt-0">How it works</h3>
+        <p>{{ project.how }}</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="mt-0">What I learned</h3>
+      <p>{{ project.learned }}</p>
+    </div>
+
+    {% if project.adaptation_note %}
+    <div class="panel" style="border-color: var(--amber);">
+      <h3 class="mt-0">A note on the browser demo</h3>
+      <p>{{ project.adaptation_note }}</p>
+    </div>
+    {% endif %}
+
+    <div id="play" style="margin-top: 48px;">
+      <span class="eyebrow">Live demo</span>
+      <h2>Try it</h2>
+      {% block play_area %}{% endblock %}
+    </div>
+
+    <div style="margin-top: 48px;">
+      <span class="eyebrow">Source</span>
+      <h2>Source code</h2>
+      {% for filename, code in sources.items() %}
+      <div class="panel">
+        <div class="code-header">
+          <span class="code-filename">{{ project.slug }}/{{ filename }}</span>
+        </div>
+        <pre class="code-block"><code>{{ code }}</code></pre>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% block run_locally %}
+    <div class="panel" style="margin-top:22px">
+      <h3 class="mt-0">Run it locally</h3>
+      <pre class="code-block"><code>git clone &lt;this-repo&gt;
+cd python-project-book/projects/{{ project.slug }}
+python {{ project.source_files[0] }}</code></pre>
+    </div>
+    {% endblock %}
+  </div>
+</section>
+{% endblock %}

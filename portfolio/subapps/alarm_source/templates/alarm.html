@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alarm Clock</title>
+</head>
+<body>
+    <h1>Alarm Clock</h1>
+
+    <!-- Countdown Alarm -->
+    <h3>Countdown Alarm</h3>
+    <input type="number" id="countdownTime" placeholder="Seconds">
+    <button onclick="setCountdown()">Set Countdown</button>
+
+    <!-- Clock Alarm -->
+    <h3>Clock Alarm</h3>
+    <input type="time" id="clockTime">
+    <button onclick="setClock()">Set Clock Alarm</button>
+
+    <!-- Test / Unlock Audio -->
+    <h3>Audio Controls</h3>
+    <button onclick="unlockAudio()">Click Once to Enable Alarm Sound</button>
+    <button onclick="stopAlarm()">Stop Alarm</button>
+
+    <!-- Audio Element -->
+    <audio id="alarmSound" preload="auto">
+        <source src="{{ url_for('static', filename='alarm.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const alarmSound = document.getElementById('alarmSound');
+        let clockTimeout = null;
+        let countdownTimeout = null;
+
+        // ----------------------------------
+        // Unlock audio on first user interaction
+        // ----------------------------------
+        function unlockAudio() {
+            alarmSound.play().catch(e => {});
+            alarmSound.pause();
+            alarmSound.currentTime = 0;
+            alert("Audio unlocked! Now alarms will ring.");
+        }
+
+        // ----------------------------------
+        // Stop currently playing alarm
+        // ----------------------------------
+        function stopAlarm() {
+            alarmSound.pause();
+            alarmSound.currentTime = 0;
+            if (clockTimeout) clearTimeout(clockTimeout);
+            if (countdownTimeout) clearTimeout(countdownTimeout);
+        }
+
+        // ----------------------------------
+        // Countdown Alarm
+        // ----------------------------------
+        function setCountdown() {
+            let seconds = parseInt(document.getElementById('countdownTime').value);
+            if (!seconds || seconds <= 0) { 
+                alert("Enter valid seconds"); 
+                return; 
+            }
+
+            alert(`Countdown set for ${seconds} seconds`);
+
+            countdownTimeout = setTimeout(() => {
+                alarmSound.currentTime = 0;
+                alarmSound.play().catch(e => {
+                    alert("Browser blocked sound. Click 'Enable Alarm Sound' button.");
+                });
+                alert("Time's up!");
+            }, seconds * 1000);
+        }
+
+        // ----------------------------------
+        // Clock Alarm
+        // ----------------------------------
+        function setClock() {
+            let alarmTime = document.getElementById('clockTime').value;
+            if (!alarmTime) { 
+                alert("Select a time"); 
+                return; 
+            }
+
+            alert(`Clock alarm set for ${alarmTime}`);
+
+            if (clockTimeout) clearTimeout(clockTimeout);
+
+            function checkTime() {
+                let now = new Date();
+                let currentTime = now.toTimeString().slice(0,5); // HH:MM format
+                if(currentTime === alarmTime) {
+                    alarmSound.currentTime = 0;
+                    alarmSound.play().catch(e => {
+                        alert("Browser blocked sound. Click 'Enable Alarm Sound' button.");
+                    });
+                    alert("Time's up!");
+                } else {
+                    clockTimeout = setTimeout(checkTime, 1000);
+                }
+            }
+
+            checkTime();
+        }
+    </script>
+</body>
+</html>

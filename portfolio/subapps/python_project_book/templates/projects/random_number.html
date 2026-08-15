@@ -1,0 +1,23 @@
+{% extends "project_base.html" %}
+
+{% block play_area %}
+<div class="play-area">
+  <h3>Random Number Guessing Game</h3>
+  <form id="rn-start-form">
+    <label for="rn-top-input">Top of the range (I'll pick a secret number from 0 up to this, exclusive)</label>
+    <input type="number" id="rn-top-input" name="top_of_range" min="1" value="100" required>
+    <button type="submit" class="btn btn-primary">Start new game</button>
+  </form>
+
+  <div id="rn-log" class="play-log" style="margin-top:16px;"></div>
+
+  <form id="rn-guess-form" class="play-row hidden-area">
+    <input type="number" id="rn-guess-input" name="guess" placeholder="Your guess" disabled style="max-width:180px; margin-bottom:0;">
+    <button type="submit" class="btn btn-primary">Guess</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/random_number.js') }}"></script>
+{% endblock %}

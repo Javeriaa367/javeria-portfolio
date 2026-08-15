@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Javeria Amjad Malik{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">404</span>
+    <h1 style="font-size:2.2rem;">This chapter doesn't exist</h1>
+    <p class="lede">Head back to the <a href="{{ url_for('chapters') }}" style="color:var(--gold);">Project Book</a>.</p>
+  </div>
+</section>
+{% endblock %}

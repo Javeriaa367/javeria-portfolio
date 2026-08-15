@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Javeria Amjad Malik — Project Book{% endblock %}</title>
+<meta name="description" content="Javeria Amjad Malik's project book — an interactive collection of ten software projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<nav class="site-nav">
+  <div class="container">
+    <a class="brand" href="{{ url_for('home') }}">Javeria Amjad Malik <span>— Project Book</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+    <div class="links" id="navLinks">
+      <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' else '' }}">Home</a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' else '' }}">About</a>
+      <a href="{{ url_for('chapters') }}" class="{{ 'active' if request.endpoint == 'chapters' or (request.endpoint and request.endpoint.startswith('chapter_')) else '' }}">Project Book</a>
+      <a href="{{ url_for('skills') }}" class="{{ 'active' if request.endpoint == 'skills' else '' }}">Skills</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'active' if request.endpoint == 'contact' else '' }}">Contact</a>
+    </div>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Javeria Amjad Malik — CS Student &amp; Developer. Built as one project book, ten chapters.</p>
+    <p style="margin-top:6px;">
+      <a href="mailto:malikjiya690@gmail.com" style="color:var(--gold);">malikjiya690@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/javeria-amjad-malik-1627b129b" target="_blank" rel="noopener" style="color:var(--gold);">LinkedIn</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Javeriaa367" target="_blank" rel="noopener" style="color:var(--gold);">GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', function() {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

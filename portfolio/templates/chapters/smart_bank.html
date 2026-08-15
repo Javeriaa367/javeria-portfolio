@@ -1,0 +1,73 @@
+{% extends "chapter_base.html" %}
+{% block chapter_content %}
+<div class="chapter-block">
+  <div class="status-note web-adapt">
+    <strong>Web Adaptation.</strong> The original is a native C++/Qt desktop app
+    with permanent file-based storage. It can't run in a browser, so this chapter
+    is a safe, in-memory banking simulation (no real accounts, no real money) that
+    mirrors its account creation, deposit/withdraw, and search operations.
+  </div>
+</div>
+<div class="chapter-block panel">
+  <h2>About</h2>
+  <p>A Smart Bank Management System built with C++, Qt Creator's GUI framework, and
+    object-oriented design, using file handling for permanent data storage.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Why I Built It</h2>
+  <p>To practice OOP design and file persistence on something with real-world stakes
+    baked into the domain: money, accounts, and transaction history.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>How It Works</h2>
+  <p>The original stores account records via C++ file handling and exposes account
+    creation, updates, search, transactions, and deletion through a Qt GUI.</p>
+</div>
+<div class="chapter-block panel">
+  <h2>Tech Stack</h2>
+  <div class="pill-list"><span class="pill">C++</span><span class="pill">Qt Creator</span><span class="pill">OOP</span><span class="pill">File handling</span></div>
+</div>
+<div class="chapter-block panel">
+  <h2>Key Features</h2>
+  <ul><li>Account creation</li><li>Deposits and withdrawals</li><li>Customer search</li><li>Account deletion</li></ul>
+</div>
+<div class="chapter-block panel">
+  <h2>Skills Demonstrated</h2>
+  <div class="pill-list"><span class="pill">OOP</span><span class="pill">GUI development</span><span class="pill">Persistent storage</span></div>
+</div>
+
+<div class="chapter-block">
+  <h2>Interactive Simulation (in-memory, no real data)</h2>
+  <div class="widget">
+    <form method="POST" action="{{ url_for('chapter_smart_bank') }}">
+      <input type="hidden" name="action" value="create">
+      <div class="field"><label>New account holder name</label><input name="name" required></div>
+      <div class="field"><label>Opening balance</label><input type="number" step="0.01" name="balance" value="0" required></div>
+      <button class="btn btn-primary btn-sm" type="submit">Create Account</button>
+    </form>
+    {% if accounts %}
+    <form method="POST" action="{{ url_for('chapter_smart_bank') }}" style="margin-top:16px;">
+      <input type="hidden" name="action" value="transact">
+      <div class="field"><label>Account</label>
+        <select name="acc_id">
+          {% for a in accounts %}<option value="{{ a.id }}">#{{ a.id }} — {{ a.name }} (${{ '%.2f'|format(a.balance) }})</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Amount (+ deposit / − withdraw)</label><input type="number" step="0.01" name="amount" required></div>
+      <button class="btn btn-primary btn-sm" type="submit">Apply Transaction</button>
+    </form>
+    <table class="bank-table" style="margin-top:16px;">
+      <tr><th>ID</th><th>Name</th><th>Balance</th></tr>
+      {% for a in accounts %}<tr><td>{{ a.id }}</td><td>{{ a.name }}</td><td>${{ '%.2f'|format(a.balance) }}</td></tr>{% endfor %}
+    </table>
+    {% endif %}
+    {% if message %}<div class="result-box">{{ message }}</div>{% endif %}
+  </div>
+</div>
+
+<div class="chapter-block panel"><h2>Source Code</h2><p>Original: <code>subapps/smart_bank/mainwindow.cpp</code></p></div>
+<div class="chapter-block panel"><h2>What I Learned</h2><p>Modeling accounts as objects made the deposit/withdraw/search
+  operations fall out naturally — most of the real complexity was in the persistence layer, not the business logic.</p></div>
+<div class="chapter-block panel"><h2>Limitations</h2><ul><li>This simulation is in-memory per server session only — no
+  file persistence, unlike the original</li></ul></div>
+{% endblock %}
